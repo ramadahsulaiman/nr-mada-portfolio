@@ -1,0 +1,60 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
+import type { ReactNode } from "react";
+
+const navigation = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Projects", href: "/projects" },
+  { label: "Skills", href: "/skills" },
+  { label: "Contact", href: "/contact" },
+];
+
+export default function SiteShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
+  return (
+    <div className="relative z-10 flex flex-1 flex-col items-center px-5 pb-40">
+      {/*
+        The nav is the same element on every page; only its flex order changes.
+        On Home it sits below the headline, elsewhere it moves to the top.
+        `layout` makes motion animate that position change.
+      */}
+      <motion.nav
+        layout
+        transition={{ type: "spring", stiffness: 260, damping: 30 }}
+        aria-label="Main navigation"
+        className={`flex flex-wrap items-center justify-center gap-2 sm:gap-3 ${
+          isHome ? "order-2 mt-14" : "order-1 mt-2"
+        }`}
+      >
+        {navigation.map((item) => {
+          const isActive = pathname === item.href;
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive ? "page" : undefined}
+              className={`nav-link rounded-full px-5 py-3 text-sm font-bold sm:px-7 sm:py-3.5 sm:text-base ${
+                isActive
+                  ? "bg-primary text-white hover:bg-primary-dark hover:text-white"
+                  : "border border-line text-ink-soft"
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </motion.nav>
+
+      <div className={`w-full pt-14 ${isHome ? "order-1" : "order-2"}`}>
+        {children}
+      </div>
+    </div>
+  );
+}
