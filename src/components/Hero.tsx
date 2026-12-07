@@ -22,11 +22,11 @@ export default function Hero() {
 
       {/* Professional roles */}
       <p className="mt-8 text-sm font-bold text-foreground sm:text-lg md:text-xl">
+        <span>Software Developer</span>
+        <span className="mx-3 text-primary sm:mx-5">|</span>
         <span>System Analyst</span>
         <span className="mx-3 text-primary sm:mx-5">|</span>
-        <span>Developer</span>
-        <span className="mx-3 text-primary sm:mx-5">|</span>
-        <span>Technology Enthusiast</span>
+        <span>PHP · Yii2 · Laravel</span>
       </p>
     </div>
   );

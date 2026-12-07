@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
 
 const navigation = [
@@ -29,7 +29,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         transition={{ type: "spring", stiffness: 260, damping: 30 }}
         aria-label="Main navigation"
         className={`flex flex-wrap items-center justify-center gap-2 sm:gap-3 ${
-          isHome ? "order-2 mt-14" : "order-1 mt-2"
+          isHome ? "order-2 mt-2" : "order-1 mt-2"
         }`}
       >
         {navigation.map((item) => {
@@ -57,8 +57,30 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           Content panel: sits above the fixed background illustrations so text
           stays readable even when the keyboard/mouse peek out behind it.
         */}
-        <div className="glass mx-auto w-full max-w-6xl rounded-3xl px-6 py-10 md:px-12 md:py-14">
-          {children}
+        <div
+          className={`glass mx-auto w-full max-w-6xl rounded-3xl px-6 pt-10 md:px-12 md:pt-14 ${
+            isHome ? "pb-4 md:pb-6" : "pb-10 md:pb-14"
+          }`}
+        >
+          {/*
+            Keyed by pathname so the content re-mounts on every navigation
+            and plays a soft fade + rise. Users who prefer reduced motion
+            get the fade only (MotionConfig reducedMotion="user").
+          */}
+          <MotionConfig reducedMotion="user">
+            <motion.div
+              key={pathname}
+              initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{
+                duration: 0.8,
+                ease: [0.16, 1, 0.3, 1],
+                opacity: { duration: 0.6, ease: "easeOut" },
+              }}
+            >
+              {children}
+            </motion.div>
+          </MotionConfig>
         </div>
       </div>
     </div>

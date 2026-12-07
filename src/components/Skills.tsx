@@ -1,3 +1,4 @@
+import { skillGroups } from "@/data/profile";
 
 export default function Skills() {
   return (
@@ -11,10 +12,29 @@ export default function Skills() {
           Skills<span className="text-primary">.</span>
         </h2>
 
-        {/* TODO: replace with real skills */}
-        <p className="mt-10 text-lg leading-relaxed text-muted">
-          Skills will be added soon.
-        </p>
+        <div className="mt-10 divide-y divide-line-soft border-y border-line-soft">
+          {skillGroups.map((group) => (
+            <div
+              key={group.label}
+              className="grid gap-3 py-6 sm:grid-cols-[180px_1fr] sm:gap-6"
+            >
+              <h3 className="text-base font-bold text-foreground sm:pt-1.5">
+                {group.label}
+              </h3>
+
+              <ul className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full border border-line bg-white/60 px-4 py-1.5 text-sm font-semibold text-ink-soft"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
