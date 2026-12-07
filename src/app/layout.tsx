@@ -40,19 +40,31 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-screen">
-        <div className="relative flex min-h-screen flex-col overflow-hidden">
+        <div className="relative flex min-h-screen flex-col overflow-x-clip">
           <Header />
 
           <SiteShell>{children}</SiteShell>
 
-          {/* Cartoon keyboard - bottom left */}
-          <div className="device-illustration absolute -bottom-5 -left-12 z-0 hidden w-[280px] md:block lg:w-[380px]">
-            <KeyboardIllustration />
-          </div>
+          {/*
+            Background layer: pinned to the viewport so it looks the same on
+            every page, whatever the content height. Content scrolls over it.
+          */}
+          <div
+            aria-hidden="true"
+            className="device-illustration fixed inset-0 z-0 hidden md:block"
+          >
+            {/* Desk line running from the keyboard to the mouse */}
+            <div className="absolute bottom-10 left-0 right-20 h-[2px] bg-[#17211C] lg:right-24" />
 
-          {/* Cartoon mouse - bottom right */}
-          <div className="device-illustration absolute -bottom-5 -right-8 z-0 hidden w-[150px] md:block lg:w-[210px]">
-            <MouseIllustration />
+            {/* Cartoon keyboard - bottom left */}
+            <div className="absolute bottom-0 left-0 w-[260px] lg:w-[380px]">
+              <KeyboardIllustration />
+            </div>
+
+            {/* Cartoon mouse - bottom right */}
+            <div className="absolute bottom-2 right-0 w-[180px] lg:w-[250px]">
+              <MouseIllustration />
+            </div>
           </div>
         </div>
       </body>

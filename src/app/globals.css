@@ -77,6 +77,13 @@ a {
   pointer-events: none;
 }
 
+/* Frosted glass: same treatment as the logo badge in the header. */
+.glass {
+  background: rgb(247 249 247 / 0.85);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
 @media (max-width: 768px) {
   .portfolio-container {
     width: calc(100% - 36px);

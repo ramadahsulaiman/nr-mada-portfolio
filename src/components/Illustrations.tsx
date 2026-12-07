@@ -1,96 +1,137 @@
 
+const INK = "#17211C";
+const SHADOW = "#DCE3DE";
+const KEY_SIDE = "#D9DFDB";
+const GREEN = "#0E8A55";
+const GREEN_SIDE = "#0A6B42";
+
+/*
+ * Keyboard drawn flat in its own coordinates (570 x 300), then projected
+ * with a matrix so it reads as a 3D board lying on a desk, tilted toward
+ * the viewer. Only its top-right corner sits inside the viewBox; the rest
+ * runs off the left/bottom edge of the screen on purpose.
+ */
 export function KeyboardIllustration() {
-  const rows = [
-    { count: 10, offset: 0 },
-    { count: 10, offset: 5 },
-    { count: 9, offset: 12 },
-  ];
+  const COLS = 11;
+  const ROWS = 5;
+  const PITCH = 48;
+  const KEY_W = 42;
+  const KEY_H = 34;
+  const DEPTH = 9;
+  const ORIGIN = 26;
+
+  type Key = { x: number; y: number; w: number; green?: boolean };
+  const keys: Key[] = [];
+
+  for (let r = 0; r < ROWS; r++) {
+    const y = ORIGIN + r * PITCH;
+
+    if (r === ROWS - 1) {
+      // Bottom row: a few keys plus a long space bar.
+      keys.push({ x: ORIGIN, y, w: KEY_W });
+      keys.push({ x: ORIGIN + PITCH, y, w: KEY_W });
+      keys.push({ x: ORIGIN + PITCH * 2, y, w: PITCH * 5 - 6 });
+      for (let c = 7; c < COLS; c++) {
+        keys.push({ x: ORIGIN + c * PITCH, y, w: KEY_W });
+      }
+      continue;
+    }
+
+    for (let c = 0; c < COLS; c++) {
+      // Row 2: columns 7-8 merge into one wide green key.
+      if (r === 2 && c === 7) {
+        keys.push({ x: ORIGIN + c * PITCH, y, w: PITCH * 2 - 6, green: true });
+        c++;
+        continue;
+      }
+      keys.push({ x: ORIGIN + c * PITCH, y, w: KEY_W });
+    }
+  }
+
+  const body =
+    "M30 0 H540 Q570 0 570 30 V270 Q570 300 540 300 H30 Q0 300 0 270 V30 Q0 0 30 0Z";
+  const projection = "matrix(0.966 -0.259 0.62 0.78 -340 165)";
 
   return (
     <svg
-      viewBox="0 0 430 300"
+      viewBox="0 0 420 300"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
       focusable="false"
       className="h-auto w-full"
     >
-      <g transform="rotate(-12 215 150)">
-        {/* Shadow */}
-        <path
-          d="M25 58 L370 25 Q400 24 405 55 L410 235 Q410 258 380 263 L30 278 Q5 278 5 250 L5 85 Q5 62 25 58Z"
-          fill="#DCE3DE"
-        />
+      {/* Soft drop shadow */}
+      <g transform="translate(14 30)">
+        <path d={body} transform={projection} fill={SHADOW} />
+      </g>
 
-        {/* Keyboard body */}
+      {/* Board thickness: same outline pushed down to form the side wall */}
+      <g transform="translate(0 16)">
         <path
-          d="M25 40 L370 7 Q400 6 405 37 L410 217 Q410 240 380 245 L30 260 Q5 260 5 232 L5 67 Q5 44 25 40Z"
-          fill="#FFFFFF"
-          stroke="#17211C"
-          strokeWidth="4"
+          d={body}
+          transform={projection}
+          fill={KEY_SIDE}
+          stroke={INK}
+          strokeWidth="4.5"
           strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
         />
+      </g>
 
-        {/* Keys */}
-        {rows.map((row, rowIndex) =>
-          Array.from({ length: row.count }).map((_, colIndex) => {
-            const x = 19 + row.offset + colIndex * 37;
-            const y = 53 + rowIndex * 43;
-            const isGreen = rowIndex === 2 && colIndex === 6;
-
-            return (
-              <g key={`${rowIndex}-${colIndex}`}>
-                <rect
-                  x={x}
-                  y={y + 4}
-                  width="32"
-                  height="33"
-                  rx="5"
-                  fill="#D8DEDA"
-                  stroke="#17211C"
-                  strokeWidth="1.8"
-                />
-                <rect
-                  x={x}
-                  y={y}
-                  width="32"
-                  height="30"
-                  rx="5"
-                  fill={isGreen ? "#059669" : "#FFFFFF"}
-                  stroke="#17211C"
-                  strokeWidth="1.8"
-                />
-              </g>
-            );
-          })
-        )}
-
-        {/* Space bar */}
-        <rect
-          x="105"
-          y="190"
-          width="175"
-          height="30"
-          rx="5"
-          fill="#FFFFFF"
-          stroke="#17211C"
-          strokeWidth="2"
-        />
-
-        {/* Keyboard bottom edge */}
+      <g transform={projection}>
+        {/* Board */}
         <path
-          d="M20 238 L380 223"
-          stroke="#17211C"
-          strokeWidth="2"
+          d={body}
+          fill="#FFFFFF"
+          stroke={INK}
+          strokeWidth="4.5"
+          strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
         />
+
+        {/* Keys: darker side face below, light top face above */}
+        {keys.map((k, i) => (
+          <g key={i}>
+            <rect
+              x={k.x}
+              y={k.y + DEPTH}
+              width={k.w}
+              height={KEY_H}
+              rx="6"
+              fill={k.green ? GREEN_SIDE : KEY_SIDE}
+              stroke={INK}
+              strokeWidth="1.8"
+              vectorEffect="non-scaling-stroke"
+            />
+            <rect
+              x={k.x}
+              y={k.y}
+              width={k.w}
+              height={KEY_H}
+              rx="6"
+              fill={k.green ? GREEN : "#FFFFFF"}
+              stroke={INK}
+              strokeWidth="1.8"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+        ))}
       </g>
     </svg>
   );
 }
 
+/*
+ * Mouse drawn upright around (0,0), then rotated so it leans to the right.
+ * The cable leaves the top of the mouse and runs off the right edge.
+ */
 export function MouseIllustration() {
+  const body =
+    "M0 -110 C52 -110 78 -58 77 4 C76 72 46 112 0 112 C-46 112 -76 72 -77 4 C-78 -58 -52 -110 0 -110Z";
+
   return (
     <svg
-      viewBox="0 0 260 300"
+      viewBox="0 0 300 260"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
       focusable="false"
@@ -98,54 +139,56 @@ export function MouseIllustration() {
     >
       {/* Cable */}
       <path
-        d="M125 78 C120 25 220 5 248 55"
-        stroke="#17211C"
-        strokeWidth="4"
+        d="M193 52 C200 28 220 10 248 10 C268 10 284 18 302 16"
+        stroke={INK}
+        strokeWidth="3.5"
         strokeLinecap="round"
         fill="none"
       />
 
-      {/* Shadow */}
-      <path
-        d="M130 65 C185 65 220 105 220 165 C220 230 180 268 130 268 C80 268 40 230 40 165 C40 105 75 65 130 65Z"
-        fill="#DCE3DE"
-      />
+      {/* Soft drop shadow */}
+      <path d={body} transform="translate(144 150) rotate(35)" fill={SHADOW} />
 
-      {/* Mouse body */}
-      <path
-        d="M125 50 C180 50 215 92 215 152 C215 220 175 255 125 255 C75 255 35 220 35 152 C35 92 70 50 125 50Z"
-        fill="#FFFFFF"
-        stroke="#17211C"
-        strokeWidth="4"
-        strokeLinejoin="round"
-      />
+      <g transform="translate(130 140) rotate(35)">
+        {/* Body */}
+        <path
+          d={body}
+          fill="#FFFFFF"
+          stroke={INK}
+          strokeWidth="4"
+          strokeLinejoin="round"
+        />
 
-      {/* Left and right mouse buttons */}
-      <path
-        d="M125 52 V112"
-        stroke="#17211C"
-        strokeWidth="3"
-      />
+        {/* Left / right button divider */}
+        <path
+          d="M0 -108 V-40"
+          stroke={INK}
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
 
-      {/* Green scroll wheel */}
-      <rect
-        x="113"
-        y="76"
-        width="24"
-        height="43"
-        rx="11"
-        fill="#059669"
-        stroke="#17211C"
-        strokeWidth="3"
-      />
+        {/* Green scroll wheel */}
+        <rect
+          x="-11"
+          y="-84"
+          width="22"
+          height="38"
+          rx="11"
+          fill={GREEN}
+          stroke={INK}
+          strokeWidth="3"
+        />
 
-      {/* Mouse bottom contour */}
-      <path
-        d="M47 195 C65 232 94 247 125 247 C156 247 185 232 203 195"
-        stroke="#17211C"
-        strokeWidth="2"
-        opacity="0.5"
-      />
+        {/* Subtle inner contour near the bottom */}
+        <path
+          d="M-58 62 C-42 92 -22 102 0 102 C22 102 42 92 58 62"
+          stroke={INK}
+          strokeWidth="2"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.2"
+        />
+      </g>
     </svg>
   );
 }

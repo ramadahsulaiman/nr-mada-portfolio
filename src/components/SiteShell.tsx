@@ -18,7 +18,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   const isHome = pathname === "/";
 
   return (
-    <div className="relative z-10 flex flex-1 flex-col items-center px-5 pb-40">
+    <div className="relative z-10 flex flex-1 flex-col items-center px-5 pb-16 md:pb-28">
       {/*
         The nav is the same element on every page; only its flex order changes.
         On Home it sits below the headline, elsewhere it moves to the top.
@@ -53,7 +53,13 @@ export default function SiteShell({ children }: { children: ReactNode }) {
       </motion.nav>
 
       <div className={`w-full pt-14 ${isHome ? "order-1" : "order-2"}`}>
-        {children}
+        {/*
+          Content panel: sits above the fixed background illustrations so text
+          stays readable even when the keyboard/mouse peek out behind it.
+        */}
+        <div className="glass mx-auto w-full max-w-6xl rounded-3xl px-6 py-10 md:px-12 md:py-14">
+          {children}
+        </div>
       </div>
     </div>
   );
