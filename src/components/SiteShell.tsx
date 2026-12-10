@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
+import { siteRepo, siteStack } from "@/data/profile";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -83,6 +84,27 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           </MotionConfig>
         </div>
       </div>
+
+      {/*
+        Footer: tech stack of this site. Glass pill so it stays readable
+        over the keyboard / mouse illustrations at the bottom.
+      */}
+      <footer className="order-3 mt-12 w-full">
+        <p className="glass mx-auto w-fit max-w-full rounded-2xl px-5 md:rounded-full py-2.5 text-center text-sm font-semibold text-ink-soft">
+          Built with {siteStack.slice(0, -1).join(", ")}
+          {" · "}Hosted on {siteStack[siteStack.length - 1]}
+          {" · "}
+          <a
+            href={siteRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary underline-offset-4 hover:underline"
+          >
+            View source
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+      </footer>
     </div>
   );
 }

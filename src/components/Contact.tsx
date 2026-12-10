@@ -16,6 +16,12 @@ export default function Contact() {
       external: true,
     },
     {
+      label: "GitHub",
+      value: profile.github,
+      href: profile.github,
+      external: true,
+    },
+    {
       label: "Location",
       value: profile.location,
     },
@@ -43,7 +49,7 @@ export default function Contact() {
               key={channel.label}
               className="rounded-2xl border border-line-soft bg-white/60 p-6"
             >
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary">
                 {channel.label}
               </p>
 
