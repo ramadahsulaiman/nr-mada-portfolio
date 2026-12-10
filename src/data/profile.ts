@@ -9,6 +9,7 @@ export const profile = {
   location: "Selangor, Malaysia",
   email: "ramadahsulaiman@gmail.com",
   linkedin: "https://linkedin.com/in/ramadah",
+  github: "https://github.com/ramadahsulaiman",
   yearsOfExperience: 7,
 };
 
@@ -56,19 +57,62 @@ export const experience: Experience[] = [
   },
 ];
 
-/*
- * Projects are described by type of system and sector only:
- * no client names and no project names.
- */
 export type Project = {
   name: string;
+  /** Client work: the sector. Personal work: e.g. "Personal Project · Notion". */
   sector: string;
   period: string;
   description: string;
   tags: string[];
+  /** Public URL to view the project. Personal projects only. */
+  link?: string;
+  /** Button text for `link`. Defaults to "View project". */
+  linkLabel?: string;
 };
 
-export const projects: Project[] = [
+/** Tech stack of this website, shown in the footer and the portfolio card. */
+export const siteStack = [
+  "Next.js 16",
+  "React 19",
+  "TypeScript",
+  "Tailwind CSS 4",
+  "Motion",
+  "Vercel",
+];
+
+export const siteRepo = "https://github.com/ramadahsulaiman/nr-mada-portfolio";
+
+/*
+ * Personal projects: built on my own time, safe to name and link.
+ * To add one, copy an entry, fill it in and set `link`.
+ */
+export const personalProjects: Project[] = [
+  {
+    name: "NR.MADA Portfolio",
+    sector: "Personal Project · Next.js",
+    period: "2026",
+    description:
+      "This website. Designed and built from scratch with the Next.js App Router, React Compiler and Tailwind CSS, with smooth page transitions and automatic deployment to Vercel on every push to GitHub.",
+    tags: siteStack,
+    link: siteRepo,
+    linkLabel: "View code",
+  },
+  {
+    name: "Pengurus Resit Pelepasan Cukai Malaysia",
+    sector: "Personal Project · Notion",
+    period: "2025 – Present",
+    description:
+      "No-code Notion workspace to record and track yearly income tax reliefs, receipts and claim categories based on LHDN guidelines, making e-Filing preparation faster and more organised.",
+    tags: ["Notion", "No-Code", "Personal Finance", "Tax Planning"],
+    link: "https://foul-hamburger-b1d.notion.site/template-Pengurus-Resit-Pelepasan-Cukai-Malaysia-202x-b95f92e248e94b85a2ced57c40666b93",
+  },
+];
+
+/*
+ * Client projects are under NDA: describe them by type of system and
+ * sector only. No client names, no project names, no links.
+ */
+export const clientProjects: Project[] = [
   {
     name: "Facility Booking & Access Control System",
     sector: "Local Government",

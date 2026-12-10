@@ -49,7 +49,7 @@ export default function About() {
             <h3 className="text-lg font-bold text-foreground">
               System Analysis
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
+            <p className="mt-2 text-base leading-relaxed text-muted">
               Clarifying requirements with users and translating feedback
               into practical system improvements.
             </p>
@@ -59,7 +59,7 @@ export default function About() {
             <h3 className="text-lg font-bold text-foreground">
               Development
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
+            <p className="mt-2 text-base leading-relaxed text-muted">
               Developing, enhancing and maintaining web applications with
               PHP, Yii2 and Laravel.
             </p>
@@ -69,7 +69,7 @@ export default function About() {
             <h3 className="text-lg font-bold text-foreground">
               Testing &amp; Support
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
+            <p className="mt-2 text-base leading-relaxed text-muted">
               Running UAT, investigating defects and supporting users
               remotely and on-site.
             </p>
@@ -89,16 +89,16 @@ export default function About() {
                   <h4 className="text-lg font-bold text-foreground">
                     {job.role}
                   </h4>
-                  <span className="text-sm font-semibold text-primary">
+                  <span className="text-base font-semibold text-primary">
                     {job.period}
                   </span>
                 </div>
 
-                <p className="mt-1 text-sm text-muted-strong">
+                <p className="mt-1 text-base text-muted-strong">
                   {job.company} · {job.location}
                 </p>
 
-                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-primary">
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-base leading-relaxed text-muted marker:text-primary">
                   {job.highlights.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -116,7 +116,7 @@ export default function About() {
               {education.map((item) => (
                 <li key={item.title}>
                   <p className="font-bold text-foreground">{item.title}</p>
-                  <p className="mt-1 text-sm text-muted">
+                  <p className="mt-1 text-base text-muted">
                     {item.school} · {item.period}
                   </p>
                 </li>
@@ -130,7 +130,7 @@ export default function About() {
               {certifications.map((item) => (
                 <li key={item.title}>
                   <p className="font-bold text-foreground">{item.title}</p>
-                  <p className="mt-1 text-sm text-muted">
+                  <p className="mt-1 text-base text-muted">
                     {item.issuer} · {item.date}
                   </p>
                 </li>
@@ -146,7 +146,7 @@ export default function About() {
             {languages.map((lang) => (
               <span
                 key={lang.name}
-                className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink-soft"
+                className="rounded-full border border-line px-4 py-2 text-base font-semibold text-ink-soft"
               >
                 {lang.name}
                 <span className="ml-2 font-normal text-muted">{lang.level}</span>

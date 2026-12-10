@@ -8,9 +8,10 @@
   --primary-dark: #047857;
   --soft-green: #DCE8E0;
   --ink-soft: #26352B;
-  --muted-strong: #526057;
-  --muted: #748078;
-  --muted-soft: #87938A;
+  /* Text must stay dark and easy to read: no grey body text. */
+  --muted-strong: #17211C;
+  --muted: #1F2B24;
+  --muted-soft: #26352B;
   --line: #D5DED7;
   --line-soft: #DCE3DE;
 }
